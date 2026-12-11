@@ -1,0 +1,69 @@
+.bfw-particles-relative { position: relative; }
+.bfw-particles.bfs-character-field {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  opacity: .72;
+}
+:is([data-phase=hero] > [data-conversation-content], [data-conversation-content][data-content-phase=hero], [data-bfw-stage]) > .bfw-particles {
+  z-index: 0;
+  opacity: 1;
+}
+.bfw-particles-slot { display: none; }
+
+/* Native plugin settings fallback. The Workshop shell supplies the same rows when present. */
+.bfw-particles-native {
+  --s-ink: #f0f0f0;
+  --s-muted: #a4a4a4;
+  --s-paper: var(--dsw-alias-settings-card-fill, #202020);
+  --s-line: #373737;
+  --s-field: #292929;
+  --s-border: #494949;
+  --s-accent: #bff55c;
+  --s-focus: var(--s-accent);
+  --s-alert: #e05252;
+  container: bfs-particles-native / inline-size;
+  color-scheme: dark;
+  color: var(--s-ink);
+  background: var(--s-paper);
+  border: 1px solid var(--s-line);
+  border-radius: 12px;
+  padding-inline: 18px;
+  min-inline-size: 0;
+}
+.bfw-particles-native[data-bfs-theme=light] {
+  --s-paper: var(--dsw-alias-settings-card-fill, #fafafa);
+  --s-line: #d4d4d4;
+  --s-ink: #191919;
+  --s-muted: #5e5e5e;
+  --s-field: #ebebeb;
+  --s-border: #bcbcbc;
+  --s-focus: #191919;
+  --s-alert: #b91c1c;
+  color-scheme: light;
+}
+.bfw-particles-native * { box-sizing: border-box; }
+.bfw-particles-native .bfs-settings-cap { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-block: 15px 11px; }
+.bfw-particles-native .bfs-settings-cap h3 { margin: 0; font-size: 1.12em; font-weight: 650; }
+.bfw-particles-native .bfs-settings-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-block-size: 32px; padding: 4px 10px; border: 1px solid var(--s-line); border-radius: 8px; background: var(--s-field); color: inherit; font: inherit; font-size: .86em; cursor: pointer; white-space: nowrap; }
+.bfw-particles-native .bfs-settings-button:hover { border-color: var(--s-border); }
+.bfw-particles-native :is(button, input):focus-visible { outline: 2px solid var(--s-focus); outline-offset: 2px; }
+.bfw-particles-native .bfs-settings-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-block-size: 46px; padding-block: 6px; border-block-start: 1px solid var(--s-line); overflow-wrap: anywhere; }
+.bfw-particles-native .bfs-settings-range > input { inline-size: min(38%, 140px); margin-inline-start: auto; accent-color: var(--s-accent); }
+.bfw-particles-native .bfs-settings-range > output { min-inline-size: 4.5ch; color: var(--s-muted); font: .8em Consolas, monospace; text-align: end; white-space: nowrap; }
+.bfw-particles-native .bfs-settings-char-label { flex: none; }
+.bfw-particles-native .bfs-settings-char-control { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; justify-content: flex-end; min-inline-size: 0; }
+.bfw-particles-native .bfs-settings-character { inline-size: min(100%, 210px); flex: 0 1 210px; min-inline-size: 0; min-block-size: 32px; padding: 4px 8px; border: 1px solid var(--s-line); border-radius: 7px; background: var(--s-field); color: var(--s-ink); font: inherit; }
+.bfw-particles-native .bfs-settings-char-count { flex: none; min-inline-size: 6.2ch; text-align: end; color: var(--s-muted); font: .76em Consolas, "DM Mono", monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bfw-particles-native .bfs-settings-char-count[data-limit=true] { color: var(--s-alert); font-weight: 650; }
+.bfw-particles-native .bfs-settings-note { margin-block: 6px 12px; color: var(--s-muted); font-size: .85em; overflow-wrap: anywhere; }
+@container bfs-particles-native (max-width: 420px) {
+  .bfw-particles-native .bfs-settings-range { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 3px 8px; }
+  .bfw-particles-native .bfs-settings-range > input { grid-column: 1 / -1; grid-row: 2; inline-size: 100%; margin: 0; }
+  .bfw-particles-native .bfs-settings-range > output { grid-column: 2; grid-row: 1; }
+  .bfw-particles-native .bfs-settings-character { min-block-size: 40px; inline-size: auto; flex: 1 1 auto; }
+  .bfw-particles-native .bfs-settings-char-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .bfw-particles-native .bfs-settings-char-control { justify-content: space-between; }
+}

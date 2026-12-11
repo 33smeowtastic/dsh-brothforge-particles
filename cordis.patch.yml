@@ -1,0 +1,3 @@
+- insert:
+    - id: brothforge-dsh-particles
+      name: '@brothforge/dsh-particles'
