@@ -1,0 +1,2 @@
+# Keep bundled CSS, SVG and license text byte-identical across platforms.
+* text=auto eol=lf
